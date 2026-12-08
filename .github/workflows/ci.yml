@@ -1,0 +1,26 @@
+
+name: Verificacao do Projeto
+
+on:
+  push:
+    branches:
+      - main
+      - feature/**
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+
+      - name: Verificar arquivos
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f Dockerfile
+          echo "Projeto verificado com sucesso!"
